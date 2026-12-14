@@ -182,7 +182,7 @@ input:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:2px solid 
   <div>
     <figure class="map" style="margin:0 0 18px"><a href="img/jadwin-1st-floor.jpg"><img src="img/jadwin-1st-floor.jpg" alt="Map of the first floor of Jadwin Hall showing the way to the Joseph Henry Room" width="786" height="704"></a><figcaption>Finding the Joseph Henry Room, first floor of Jadwin Hall. <a href="img/jadwin-1st-floor.jpg">Open full size</a></figcaption></figure>
     <div class="box"><h3>Be sure to have with you</h3><ul class="plain"><li>Your computer</li><li>Any adapter you may need if you will not be using Apple screen mirroring</li></ul></div>
-    <div class="box"><h3>When it is your turn to talk</h3><ul class="plain"><li>Connect to the screen, either by adapter or by the connection shown at the top right of the chalkboard in the room.</li><li>We have a clicker/pointer for you, so please make sure you can plug in a USB device.</li></ul></div>
+    <div class="box"><h3>When it is your turn to talk</h3><ul class="plain"><li>Connect to the screen, either by adapter or by Apple screen mirroring. The name of the screen to choose for mirroring is posted at the top right of the chalkboard in the room.</li><li>We have a clicker/pointer for you, so please make sure you can plug in a USB device.</li></ul></div>
     <div class="box"><h3>Talk guidelines</h3><ul class="plain"><li>You will have 60 minutes total, so plan to allow time for questions.</li><li>Our community is relaxed, and people often (kindly) interrupt with questions during the talk rather than waiting until the end.</li></ul></div>
   </div>
 </section>
@@ -250,7 +250,7 @@ function render(S) {
 
   $('todo').innerHTML = [
     [S.infoDone, '<a href="https://docs.google.com/forms/d/e/1FAIpQLSeSYd_B2QLAkyZ0uvzQ-eCQrV54EA4tYxB9EYqBPOlShhC4pA/viewform">Complete your Speaker Information Form</a>'],
-    [S.travelBy === 'self', '<a href="https://docs.google.com/forms/d/e/1FAIpQLSd4FrHTXPiZWy_bZlabMtPHhW-wrBQiKwB8T1wo5nCCtSatzw/viewform">Fill out your travel form</a>'],
+    [S.travelBy === 'self' || S.travelDone, '<a href="https://docs.google.com/forms/d/e/1FAIpQLSd4FrHTXPiZWy_bZlabMtPHhW-wrBQiKwB8T1wo5nCCtSatzw/viewform">Fill out your travel form</a>'],
     [!!S.title && !!S.abstract, '<a href="#talk">Fill in your talk title and abstract</a>']
   ].map(([d,t]) => `<li class="${d?'done':''}"><span class="ck">${d?'✓':''}</span><span class="tx">${t}</span></li>`).join('');
 
@@ -296,7 +296,7 @@ function setupForm(S) {
   $('tform').addEventListener('submit', e => e.preventDefault());
 }
 
-const EMPTY = {first:'', name:'', affiliation:'', host:'', talkDate:'', conf:'', checkIn:'', checkOut:'', travelBy:'', infoDone:false, title:'', abstract:'', meetings:[]};
+const EMPTY = {first:'', name:'', affiliation:'', host:'', talkDate:'', conf:'', checkIn:'', checkOut:'', travelBy:'', infoDone:false, travelDone:false, title:'', abstract:'', meetings:[]};
 function fromCSV(text) {
   const data = parseCSV(text), head = data[0] || [], idx = n => head.indexOf(n);
   const sp = data.find(r => r[idx('type')] === 'speaker' && (r[idx('key')] || '').toLowerCase() === key);
@@ -310,7 +310,7 @@ function fromCSV(text) {
   });
   return {first: g('first'), name: g('name'), affiliation: g('affiliation'), host: g('host'), talkDate: longDate(g('date')),
     conf: /^x?$/i.test(g('conf')) ? '' : g('conf'), checkIn: g('checkin'), checkOut: g('checkout'), travelBy: g('travelBy'),
-    infoDone: g('infoDone').toUpperCase() === 'TRUE', title: g('title'), abstract: g('abstract'), meetings};
+    infoDone: g('infoDone').toUpperCase() === 'TRUE', travelDone: g('travelDone').toUpperCase() === 'TRUE', title: g('title'), abstract: g('abstract'), meetings};
 }
 
 const note = m => { $('loadnote').textContent = m; $('loadnote').hidden = !m; };
